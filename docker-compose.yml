@@ -1,0 +1,59 @@
+# Docker Compose configuration for a microservices application
+services:
+  # Load Balancer - Distributes incoming traffic across multiple API gateways
+  nginx-lb:
+    build: ./nginx          # Build from Dockerfile in ./nginx directory
+    ports:
+      - "80:80"            # Map host port 80 to container port 80 (web traffic)
+    depends_on:
+      - api-gateway-1      # Wait for these services to start first
+      - api-gateway-2
+      - api-gateway-3
+
+  # API Gateway Instances (3 identical instances for load balancing)
+  # These act as entry points to the microservices
+  api-gateway-1:
+    build: ./api-gateway    # Build from Dockerfile in ./api-gateway directory
+    networks:
+      - microservices-network  # Connect to our custom network
+
+  api-gateway-2:
+    build: ./api-gateway
+    networks:
+      - microservices-network
+
+  api-gateway-3:
+    build: ./api-gateway
+    networks:
+      - microservices-network
+
+  # Individual Microservices - Each handles a specific business function
+  
+  # User Service - manages user accounts and authentication
+  user-service:
+    build: ./user-service
+    ports:
+      - "3001:3001"        # Expose service on port 3001
+    networks:
+      - microservices-network
+
+  # Product Service - manages product catalog and inventory
+  product-service:
+    build: ./product-service
+    ports:
+      - "3002:3002"        # Expose service on port 3002
+    networks:
+      - microservices-network
+
+  # Order Service - handles order processing and management
+  order-service:
+    build: ./order-service
+    ports:
+      - "3003:3003"        # Expose service on port 3003
+    networks:
+      - microservices-network
+
+# Network Configuration
+networks:
+  microservices-network:
+    driver: bridge         # Creates an internal network for services to communicate
