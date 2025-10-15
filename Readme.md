@@ -185,7 +185,7 @@ If it returns `Load Balancer OK`, then NGINX is running and communicating proper
 
 When everything runs successfully:
 
-- You can access the entire system at http://localhost
+- You can access the entire system at http://localhost for api gateway and http://localhost:3001 , 3002 , 3003 for respective services.
 - NGINX load-balances traffic
 - API Gateway intelligently routes requests
 - Each microservice works independently yet communicates seamlessly
