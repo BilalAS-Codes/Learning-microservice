@@ -9,6 +9,8 @@ services:
       - api-gateway-1      # Wait for these services to start first
       - api-gateway-2
       - api-gateway-3
+    networks:
+      - microservices-network
 
   # API Gateway Instances (3 identical instances for load balancing)
   # These act as entry points to the microservices
